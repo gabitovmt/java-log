@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xmlns="https://logging.apache.org/xml/ns"
+               xsi:schemaLocation="
+                       https://logging.apache.org/xml/ns
+                       https://logging.apache.org/xml/ns/log4j-config-2.xsd">
+
+    <!-- Запись событий в определённый целевой объект -->
+    <Appenders>
+        <!-- Запись событий в консоль -->
+        <Console name="CONSOLE">
+            <!-- Кодирование событий в JSON -->
+            <JsonTemplateLayout/>
+        </Console>
+    </Appenders>
+
+    <!-- Регистрация событий, генерируемые классами в пакете ru.maratgabitov (вкл. его подпакеты)
+         и которые имеют уровень INFO или выше (WARN, ERROR, FATAL) -->
+    <Loggers>
+        <Logger name="ru.maratgabitov" level="INFO"/>
+        <!-- Если не указано иное, будут приниматься события журнала уровня WARN и выше.
+             Это используется в качестве конфигурации <logger> по умолчанию -->
+        <Root level="WARN">
+            <!-- Если не указано иное, принятые события журнала будут перенаправлены в консольное приложение,
+                 определенное ранее -->
+            <AppenderRef ref="CONSOLE"/>
+        </Root>
+    </Loggers>
+
+</Configuration>
